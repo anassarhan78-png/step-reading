@@ -1,23 +1,108 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>المستويات - STEP Reading</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <header>
-        <h1>📖 قطع القراءة</h1>
-        <p><span id="level-name"></span> - <span id="passage-count"></span> قطعة</p>
-    </header>
-    
-    <main>
-        <div class="passages-grid" id="passages-container">
-            <!-- سيتم تعبئة القطع هنا بواسطة JavaScript -->
-        </div>
-    </main>
-    
-    <script src="js/main.js"></script>
-</body>
-</html>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Levels — STEP Reading</title><style>
+/* ===== STEP Reading Motion Edition — inner design (approved sample generalized) ===== */
+:root{--ink:#10131a;--cobalt:#123a8f;--blue:#1769ff;--yellow:#ffc928;--coral:#ff5a47;--paper:#fffaf0;--mut:#5a6272;--green:#22b573}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;background:var(--paper)!important;color:var(--ink)!important;line-height:1.65;padding:0!important;margin:0;
+background-image:radial-gradient(#e8ddc4 1.6px,transparent 1.6px)!important;background-size:26px 26px!important}
+.motion-progress{position:fixed;inset:0 auto auto 0;height:6px;width:100%;z-index:99;background:linear-gradient(90deg,var(--coral),var(--yellow),var(--green));transform-origin:0 50%;transform:scaleX(0)}
+.motion-home{position:fixed;bottom:18px;inset-inline-start:18px;z-index:99;background:var(--yellow);color:var(--ink);font-weight:900;text-decoration:none;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:9px 16px;transition:.15s}
+.motion-home:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.container,.passage-container{max-width:1080px!important;margin:0 auto!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:26px 18px 80px!important}
+header{background:var(--cobalt)!important;color:#fff!important;border:3px solid var(--ink)!important;box-shadow:10px 10px 0 var(--ink)!important;border-radius:0!important;padding:34px 30px!important;text-align:start!important;margin-bottom:26px!important;position:relative;overflow:hidden}
+h1{font-size:clamp(2rem,5.5vw,3.6rem)!important;line-height:1.08!important;letter-spacing:-1px;color:#fff!important;background:var(--cobalt);border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:30px 28px;margin:0 0 18px!important;position:relative;overflow:hidden;animation:motionPop .7s cubic-bezier(.2,.9,.25,1.25) both}
+header h1{background:transparent;border:0;box-shadow:none;padding:0;margin:0!important}
+h1:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);right:-85px;top:-85px;pointer-events:none}
+@keyframes motionPop{from{opacity:0;transform:translateY(26px) rotate(-.6deg)}to{opacity:1;transform:none}}
+.sub-title{display:inline-block;background:var(--yellow);color:var(--ink)!important;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:6px 16px;font-weight:900!important;font-style:normal!important;font-size:1.05rem!important;transform:rotate(-1deg);margin:4px 0 22px!important;position:relative;z-index:2}
+.level-badge{background:var(--yellow)!important;color:var(--ink)!important;border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:0!important}
+.passage-title{color:var(--ink)!important;text-align:start!important;border:0!important}
+h2{font-size:clamp(1.7rem,4vw,2.6rem)!important;line-height:1.15;letter-spacing:-.5px;color:var(--ink)!important;margin:26px 0 18px!important;border:0!important}
+h3{color:var(--ink)!important}
+.back-link{background:var(--yellow)!important;color:var(--ink)!important;border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:0!important;font-weight:900}
+
+.wrap{max-width:1080px;margin:auto;padding:26px 18px 70px}
+.hero{background:var(--cobalt);color:#fff;border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:42px 34px;position:relative;overflow:hidden;isolation:isolate;min-height:430px;display:flex;flex-direction:column;justify-content:center}
+.hero:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;background:var(--yellow);right:-105px;top:-105px;border:3px solid var(--ink);z-index:0;pointer-events:none}
+.hero:before{content:"";position:absolute;inset:-40%;z-index:0;background:conic-gradient(from var(--spin,0deg) at calc(var(--mx,.5)*100%) calc(var(--my,.5)*100%),transparent 0 68%,rgba(255,201,40,.35) 76%,transparent 84%);animation:spin 9s linear infinite;pointer-events:none}
+@property --spin{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes spin{to{--spin:360deg}}
+.orb{position:absolute;border:3px solid var(--ink);border-radius:50%;z-index:0;pointer-events:none}
+.orb.a{width:120px;height:120px;background:var(--coral);left:-45px;bottom:-55px}.orb.b{width:54px;height:54px;background:var(--green);right:16%;bottom:38px}.orb.c{width:30px;height:30px;background:#fff;right:8%;top:34px}
+.kicker{position:relative;z-index:2;display:inline-flex;gap:8px;align-items:center;background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:5px 14px;font-weight:900;letter-spacing:.14em;font-size:.78rem;text-transform:uppercase;width:max-content;max-width:100%;margin-bottom:20px}
+.kicker i{width:10px;height:10px;border-radius:50%;background:var(--coral);border:2px solid var(--ink);animation:pulse 1.1s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.55)}}
+.hero h1{background:transparent;border:0;box-shadow:none;padding:0;margin:0!important;font-size:clamp(2.4rem,6vw,4.4rem)!important;max-width:680px;position:relative;z-index:2;overflow:visible;animation:none}
+.hero h1:after{display:none}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.hero h1 .w{display:inline-block}.hero h1 .ch{display:inline-block;will-change:transform}
+.hero h1 .hl{position:relative;color:var(--ink);padding:0 .12em;white-space:nowrap}
+.hero h1 .hl .ch{color:var(--ink)}
+.hero h1 .hl:before{content:"";position:absolute;inset:.08em 0 .02em;background:var(--yellow);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);z-index:-1;transform:scaleX(0);transform-origin:0 50%}
+.hero.play h1 .hl:before{animation:sweep .7s cubic-bezier(.7,0,.2,1) 1.05s forwards}
+@keyframes sweep{to{transform:scaleX(1)}}
+.hero p{margin-top:16px;font-size:1.15rem;max-width:620px;position:relative;z-index:2}
+.hero p .num{font-weight:900;color:var(--yellow);font-size:1.35em}
+.ticker{position:relative;z-index:2;margin:30px -34px -42px;background:var(--yellow);color:var(--ink);border-top:3px solid var(--ink);overflow:hidden;white-space:nowrap;font-weight:900;letter-spacing:.08em}
+.ticker div{display:inline-block;padding:9px 0;animation:tick 16s linear infinite}
+.ticker span{margin:0 18px}.ticker b{color:var(--coral)}
+@keyframes tick{to{transform:translateX(-50%)}}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:12px 18px;margin-bottom:24px}
+.logo{font-weight:900;font-size:1.3rem}.logo em{font-style:normal;background:var(--yellow);border:2.5px solid var(--ink);padding:2px 10px;box-shadow:4px 4px 0 var(--ink)}
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:28px 0}
+.level{background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:22px;text-decoration:none;color:var(--ink);transition:.15s;transform-style:preserve-3d;will-change:transform}
+.level:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--ink)}
+.level b{font-size:2.3rem;display:block}.level small{color:var(--mut);font-weight:700;display:block;margin:4px 0 12px}
+.level .go{font-weight:900;color:var(--cobalt)}
+.level:nth-child(1){border-top:14px solid var(--green)}.level:nth-child(2){border-top:14px solid var(--blue)}.level:nth-child(3){border-top:14px solid var(--coral)}.level:nth-child(4){border-top:14px solid var(--yellow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:24px 0}
+.card{background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:20px;text-decoration:none;color:var(--ink);transition:.15s;display:block}
+.card:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--ink);background:#fff3c4}
+.card .n{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--yellow);border:2.5px solid var(--ink);font-weight:900;margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:1.15rem}.card small{color:var(--mut);font-weight:700}
+@media(max-width:700px){.levels{grid-template-columns:1fr 1fr}.hero{padding:34px 22px;min-height:400px}.ticker{margin:26px -22px -34px}.hero h1{font-size:min(11.5vw,2.65rem)!important}.hero:after{width:150px;height:150px;right:-80px;top:-80px}.kicker{letter-spacing:.08em;font-size:.7rem}.wrap{padding:16px 12px 60px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}
+</style></head><body><main class="wrap">
+<div class="topbar"><a class="logo" href="index.html" style="text-decoration:none;color:var(--ink)"><em>STEP</em> Reading</a><a href="index.html" style="font-weight:900;color:var(--cobalt)">⌂ Home</a></div>
+<section class="hero" id="hero" style="min-height:280px">
+<span class="orb a" data-depth="26"></span><span class="orb b" data-depth="-38"></span>
+<div class="kicker"><i></i> Choose your passage</div>
+<h1 id="level-title" aria-label="Level">Level</h1>
+<p id="level-sub"></p>
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div></section>
+<div class="grid" id="grid"></div>
+<footer>STEP Reading · Read · Listen · Score higher</footer></main>
+<script>var DATA={"a1": {"label": "A1", "ar": "مبتدئ", "color": "#22b573", "items": [{"n": 1, "title": "My Healthy Morning", "href": "passages/a1passage1.html"}, {"n": 2, "title": "My Family", "href": "passages/a1passage2.html"}, {"n": 3, "title": "At the Supermarket", "href": "passages/a1passage3.html"}, {"n": 4, "title": "My Favorite Hobby", "href": "passages/a1passage4.html"}, {"n": 5, "title": "A Day at the Park", "href": "passages/a1passage5.html"}, {"n": 6, "title": "My Pet Cat", "href": "passages/a1passage6.html"}, {"n": 7, "title": "My Pet Cat", "href": "passages/a1passage7.html"}, {"n": 8, "title": "My Best Friend", "href": "passages/a1passage8.html"}, {"n": 9, "title": "My Family", "href": "passages/a1passage9.html"}, {"n": 10, "title": "My Day", "href": "passages/a1passage10.html"}, {"n": 11, "title": "My Pet Cat", "href": "passages/a1passage11.html"}, {"n": 12, "title": "At the Supermarket", "href": "passages/a1passage12.html"}, {"n": 13, "title": "My Favorite Sport", "href": "passages/a1passage13.html"}, {"n": 14, "title": "My Favorite Food", "href": "passages/a1passage14.html"}, {"n": 15, "title": "At the Zoo", "href": "passages/a1passage15.html"}, {"n": 16, "title": "At the Park", "href": "passages/a1passage16.html"}, {"n": 17, "title": "My Classroom", "href": "passages/a1passage17.html"}, {"n": 18, "title": "My Favorite Toy", "href": "passages/a1passage18.html"}, {"n": 19, "title": "At the Farm", "href": "passages/a1passage19.html"}, {"n": 20, "title": "My Favorite Season", "href": "passages/a1passage20.html"}]}, "a2": {"label": "A2", "ar": "أساسي", "color": "#1769ff", "items": [{"n": 1, "title": "My Last Holiday", "href": "passages/a2passage1.html"}, {"n": 2, "title": "The Joy of Reading", "href": "passages/a2passage2.html"}, {"n": 3, "title": "Healthy Habits", "href": "passages/a2passage3.html"}, {"n": 4, "title": "My Favorite Season", "href": "passages/a2passage4.html"}, {"n": 5, "title": "A Visit to the Farm", "href": "passages/a2passage5.html"}, {"n": 6, "title": "My Favorite City: Istanbul", "href": "passages/a2passage6.html"}, {"n": 7, "title": "My Best Friend", "href": "passages/a2passage7.html"}, {"n": 8, "title": "A Special Day", "href": "passages/a2passage8.html"}, {"n": 9, "title": "At the Restaurant", "href": "passages/a2passage9.html"}, {"n": 10, "title": "Dolphins: Wonderful Sea Creatures", "href": "passages/a2passage10.html"}, {"n": 11, "title": "My Pet Cat", "href": "passages/a2passage11.html"}, {"n": 12, "title": "My School", "href": "passages/a2passage12.html"}, {"n": 13, "title": "Going to the Doctor", "href": "passages/a2passage13.html"}, {"n": 14, "title": "My Favorite Sport", "href": "passages/a2passage14.html"}, {"n": 15, "title": "A Trip to the Zoo", "href": "passages/a2passage15.html"}, {"n": 16, "title": "My Favorite Food: Kabsa", "href": "passages/a2passage16.html"}, {"n": 17, "title": "My Dream Job", "href": "passages/a2passage17.html"}, {"n": 18, "title": "My Favorite Movie", "href": "passages/a2passage18.html"}, {"n": 19, "title": "Using the Internet", "href": "passages/a2passage19.html"}, {"n": 20, "title": "My Future Dream", "href": "passages/a2passage20.html"}]}, "b1": {"label": "B1", "ar": "متوسط", "color": "#ff5a47", "items": [{"n": 1, "title": "The Power of Volunteering", "href": "passages/b1passage1.html"}, {"n": 2, "title": "The Power of Volunteering", "href": "passages/b1passage2.html"}, {"n": 3, "title": "The Benefits of Regular Exercise", "href": "passages/b1passage3.html"}, {"n": 4, "title": "The Power of Learning a Second Language", "href": "passages/b1passage4.html"}, {"n": 5, "title": "Why Sleep Matters", "href": "passages/b1passage5.html"}, {"n": 6, "title": "The Joy of Reading", "href": "passages/b1passage6.html"}, {"n": 7, "title": "The Impact of Social Media", "href": "passages/b1passage7.html"}, {"n": 8, "title": "Clean Water: A Precious Resource", "href": "passages/b1passage8.html"}, {"n": 9, "title": "The Impact of Tourism", "href": "passages/b1passage9.html"}, {"n": 10, "title": "The Importance of Bees", "href": "passages/b1passage10.html"}, {"n": 11, "title": "The Rise of Remote Work", "href": "passages/b1passage11.html"}, {"n": 12, "title": "The Problem of Plastic Pollution", "href": "passages/b1passage12.html"}, {"n": 13, "title": "Understanding Cultural Differences", "href": "passages/b1passage13.html"}, {"n": 14, "title": "The Rise of Fast Fashion", "href": "passages/b1passage14.html"}, {"n": 15, "title": "Urban Farming: Growing Food in the City", "href": "passages/b1passage15.html"}, {"n": 16, "title": "The Importance of Mangroves", "href": "passages/b1passage16.html"}, {"n": 17, "title": "The Sharing Economy", "href": "passages/b1passage17.html"}, {"n": 18, "title": "Digital Detox: Unplug to Reconnect", "href": "passages/b1passage18.html"}, {"n": 19, "title": "The Science of Laughter", "href": "passages/b1passage19.html"}, {"n": 20, "title": "The Importance of Breakfast", "href": "passages/b1passage20.html"}]}, "step": {"label": "STEP", "ar": "مستوى الاختبار", "color": "#ffc928", "items": [{"n": 1, "title": "The Enduring Power of Volunteering", "href": "passages/steppassage1.html"}, {"n": 2, "title": "The Architecture of Choice: Decision-Making Under Complexity", "href": "passages/steppassage2.html"}, {"n": 3, "title": "The Ethical Frontier of Artificial Intelligence", "href": "passages/steppassage3.html"}, {"n": 4, "title": "The Scramble for Africa: Congo under Leopold II", "href": "passages/steppassage4.html"}, {"n": 5, "title": "The Next Giant Leap: The Future of Space Exploration", "href": "passages/steppassage5.html"}, {"n": 6, "title": "Comparative Analysis: Two Perspectives on the Future of Work", "href": "passages/steppassage6.html"}, {"n": 7, "title": "Data in Context: The Global Energy Transition", "href": "passages/steppassage7.html"}, {"n": 8, "title": "The Many Faces of Pollution", "href": "passages/steppassage8.html"}, {"n": 9, "title": "The Digital Self: Psychology of Social Media", "href": "passages/steppassage9.html"}, {"n": 10, "title": "Mastering the STEP: A Strategic Approach", "href": "passages/steppassage10.html"}, {"n": 11, "title": "The Architecture of Memory", "href": "passages/steppassage11.html"}, {"n": 12, "title": "The Viral World: Invisible Architects of Life", "href": "passages/steppassage12.html"}, {"n": 13, "title": "Mastering the STEP: A Strategic Approach", "href": "passages/steppassage13.html"}, {"n": 14, "title": "The Hidden Language of Color", "href": "passages/steppassage14.html"}, {"n": 15, "title": "The Essential Third of Life: Understanding Sleep", "href": "passages/steppassage15.html"}, {"n": 16, "title": "Global Flows, Fractured Realities", "href": "passages/steppassage16.html"}, {"n": 17, "title": "The Enigma of Consciousness", "href": "passages/steppassage17.html"}, {"n": 18, "title": "The Renaissance: Rebirth of Human Potential", "href": "passages/steppassage18.html"}, {"n": 19, "title": "Behavioral Economics: The Irrational Consumer", "href": "passages/steppassage19.html"}, {"n": 20, "title": "Editing Life: The Ethics of Genetic Engineering", "href": "passages/steppassage20.html"}, {"n": 21, "title": "The Climate Imperative: Science, Impacts, and Pathways", "href": "passages/steppassage21.html"}, {"n": 22, "title": "Blockchain: Trust, Transparency, and Transformation", "href": "passages/steppassage22.html"}, {"n": 23, "title": "The Seductive Appeal of Conspiracy Theories", "href": "passages/steppassage23.html"}, {"n": 24, "title": "The Longevity Revolution: Decoding Aging", "href": "passages/steppassage24.html"}, {"n": 25, "title": "Eyes on the Universe: Space Telescopes and Cosmic Discovery", "href": "passages/steppassage25.html"}]}};
+var key=new URLSearchParams(location.search).get('level');if(!DATA[key])key='a1';
+var d=DATA[key];document.title=d.label+' — STEP Reading';
+document.getElementById('level-title').textContent=d.label;
+document.getElementById('level-sub').innerHTML='<span class="num">'+d.items.length+'</span> illustrated passages · '+d.ar+' · listening for every paragraph';
+document.getElementById('grid').innerHTML=d.items.map(function(it){
+ return '<a class="card" href="'+it.href+'" style="border-top:12px solid '+d.color+'"><span class="n">'+it.n+'</span><h3>'+it.title.replace(/</g,'&lt;')+'</h3><small>Passage '+it.n+' · 🎧 Listening included</small></a>'}).join('');
+</script>
+<script>
+(function(){
+ var hero=document.getElementById('hero');
+ document.querySelectorAll('[data-split]').forEach(function(w){
+   var txt=w.textContent;w.textContent='';w.setAttribute('aria-hidden','true');
+   [...txt].forEach(function(ch){var s=document.createElement('span');s.className='ch';s.textContent=ch===' '?'\u00a0':ch;w.appendChild(s)});
+ });
+ var chars=document.querySelectorAll('.hero h1 .ch');
+ chars.forEach(function(c,i){c.animate([{transform:'translateY(110%) rotate(6deg)',opacity:0},{transform:'translateY(-8%) rotate(-2deg)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:650,delay:120+i*45,easing:'cubic-bezier(.2,.9,.25,1.2)',fill:'both'})});
+ requestAnimationFrame(function(){hero.classList.add('play')});
+ var num=document.querySelector('[data-count]');if(num){var target=+num.dataset.count,t0=performance.now();
+ (function count(t){var p=Math.min(1,(t-t0)/1400);num.textContent=Math.round(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(count)})(t0);}
+ var tick=document.getElementById('tick');var seq='<span>READ</span><b>✦</b><span>LISTEN</span><b>✦</b><span>SCORE HIGHER</span><b>✦</b><span>A1 → STEP</span><b>✦</b>';
+ tick.innerHTML=seq.repeat(4);
+ hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)/r.width);hero.style.setProperty('--my',(e.clientY-r.top)/r.height);
+   document.querySelectorAll('.orb').forEach(function(o){var d=+o.dataset.depth;o.style.transform='translate('+((e.clientX-r.left)/r.width-.5)*d+'px,'+((e.clientY-r.top)/r.height-.5)*d+'px)'})});
+ document.querySelectorAll('.level').forEach(function(card){
+   card.addEventListener('pointermove',function(e){var r=card.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(700px) rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) translateY(-4px)'});
+   card.addEventListener('pointerleave',function(){card.style.transform=''});
+ });
+ var bar=document.createElement('div');bar.className='motion-progress';document.body.appendChild(bar);
+ addEventListener('scroll',function(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;bar.style.transform='scaleX('+(m>0?h.scrollTop/m:0)+')'},{passive:true});
+})();
+</script>
+</body></html>
