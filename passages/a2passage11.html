@@ -571,5 +571,28 @@ footer{text-align:center;font-weight:800;padding:26px;color:var(--mut)!important
  }
 })();
 </script>
+
+<script>
+(function(){
+ document.querySelectorAll('.para-audio audio, audio').forEach(function(a){
+  if(a.dataset.slowBtn) return; a.dataset.slowBtn='1';
+  var b=document.createElement('button');
+  b.type='button'; b.className='slow-listen-btn';
+  b.textContent='🐢 استمع ببطء';
+  b.setAttribute('aria-pressed','false');
+  b.style.cssText='margin:6px auto 0;display:block;padding:8px 22px;border-radius:999px;border:3px solid #111;background:#ffd21f;color:#111;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:4px 4px 0 #111';
+  b.addEventListener('click',function(){
+    var slow=a.playbackRate>0.8;
+    a.playbackRate=slow?0.75:1;
+    a.preservesPitch=true;
+    b.textContent=slow?'▶ السرعة العادية':'🐢 استمع ببطء';
+    b.setAttribute('aria-pressed',slow?'true':'false');
+    b.style.background=slow?'#ff6b57':'#ffd21f';
+    if(a.paused) a.play();
+  });
+  a.insertAdjacentElement('afterend',b);
+ });
+})();
+</script>
 </body>
 </html>
